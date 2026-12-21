@@ -31,5 +31,4 @@ export class User{
     })
     role!:Role
 }
-
 export const UserSchema =SchemaFactory.createForClass(User)
