@@ -1,12 +1,11 @@
-import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
+import { Controller, Get } from '@nestjs/common'; // Routes HTTP.
+import { ApiTags } from '@nestjs/swagger'; // Groupe Swagger.
 
-@Controller()
+@ApiTags('Health') // Regroupe les endpoints dans Swagger.
+@Controller() // Déclare le controller et son préfixe de routes.
 export class AppController {
-  constructor(private readonly appService: AppService) {}
-
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @Get('health') // GET /api/health.
+  health() {
+    return { status: 'ok', service: 'QuizCore' }; // Vérifie que l'API répond.
   }
 }
